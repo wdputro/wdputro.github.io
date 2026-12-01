@@ -2,21 +2,30 @@
   <style>
     .bg { fill: #FAF9F6; }
     .frame { stroke: #181A1F; }
-    .slash { stroke: #E5B318; }
+    .slash { stroke: #D49B00; }
     .mono { stroke: #181A1F; }
-    .block { fill: #181A1F; }
     @media (prefers-color-scheme: dark) {
       .bg { fill: #121417; }
-      .frame { stroke: #EAE7E0; }
+      .frame { stroke: #4B5563; }
       .slash { stroke: #E5B318; }
       .mono { stroke: #EAE7E0; }
-      .block { fill: #EAE7E0; }
     }
   </style>
-  <rect class="bg frame" x="1.5" y="1.5" width="29" height="29" rx="4" stroke-width="2" />
-  <!-- Laser Amber // slash -->
-  <path class="slash" d="M8.5 9L5.5 23M13 9L10 23" stroke-width="2.1" stroke-linecap="square" />
-  <!-- Geometric W + inverted bracket bar -->
-  <path class="mono" d="M15.5 11L17.4 21L19.8 14L22.2 21L24.1 11" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" />
-  <rect class="block" x="26" y="10" width="2" height="12" rx="0.5" />
+  <defs>
+    <clipPath id="slash-box">
+      <rect x="0" y="8" width="32" height="16" />
+    </clipPath>
+    <clipPath id="w-box">
+      <rect x="0" y="10" width="32" height="12" />
+    </clipPath>
+  </defs>
+  <rect class="bg frame" x="1.25" y="1.25" width="29.5" height="29.5" rx="5" stroke-width="1.5" />
+  <!-- Laser Amber // comment motif -->
+  <g clip-path="url(#slash-box)">
+    <path class="slash" d="M7.9 7.5L5.0 24.5M11.7 7.5L8.8 24.5" stroke-width="2.2" stroke-linecap="butt" />
+  </g>
+  <!-- Geometric W monogram -->
+  <g clip-path="url(#w-box)">
+    <path class="mono" d="M14.2 9.5L16.8 22.2L20.1 13.0L23.4 22.2L26.0 9.5" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="bevel" />
+  </g>
 </svg>
